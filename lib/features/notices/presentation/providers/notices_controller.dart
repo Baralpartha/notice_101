@@ -142,11 +142,12 @@ class NoticesController extends _$NoticesController {
 
   Future<AppFailure?> markAllRead() async {
     final current = _current;
-    if (current == null) return null;
+    if (current == null || _markAllInFlight) return null;
     final List<Notice> unread = current.notices
         .where((Notice n) => !n.isRead)
         .toList();
     if (unread.isEmpty) return null;
+    _markAllInFlight = true;
     final List<Notice> previous = current.notices;
     state = AsyncData(
       current.copyWith(

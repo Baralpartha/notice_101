@@ -11,11 +11,11 @@ optimistically marks it read, and a failed save rolls back kindly with a retry
 snackbar. Read state survives an app restart. The product is bilingual (English and
 Bangla) and supports light and dark mode.
 
-Current state: **foundation only**. Dependencies, architecture, theme, localization,
-routing and documentation are in place. Feature logic (fetch, filters, optimistic
-updates, persistence) is intentionally left for the next phase. See
-`docs/requirements.md` for the delivery checklist and `docs/architecture.md` for the
-target design.
+Current state: **feature complete (assessment scope)**. Notices are fetched through a
+Dio mock adapter with a 5s configurable delay, rendered with loading/empty/error
+states, expandable in place, and support optimistic mark-read/mark-all with rollback.
+Read state is kept in mock API memory and persisted via SharedPreferences. UI is
+bilingual (EN/BN), light/dark themed, and includes debug fail-once controls for load/save.
 
 ## 2. Stack
 

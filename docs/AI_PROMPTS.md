@@ -132,13 +132,13 @@ FINAL: print the project tree, `git log --oneline`, and a short summary of what 
 
 **Outcome (by phase):**
 
-- Phase 0: Pending.
-- Phase 1: Pending.
-- Phase 2: Pending.
-- Phase 3: Pending.
-- Phase 4: Pending.
-- Phase 5: Pending.
-- Phase 6: Pending.
-- Phase 7: Pending.
+- Phase 0: Updated `docs/design.md` to state all four unread cues and "No notices yet" empty copy; committed.
+- Phase 1: Added domain entities/use cases/failures, mock JSON (12 notices), Dio mock adapter API, local SharedPreferences read-state storage, repository impl, and composition-root overrides; committed.
+- Phase 2: Built NoticesController (optimistic read/mark-all + rollback + double-tap guard), notices UI/widgets, loading/empty/error states, EN/BN strings, debug fail-once controls; committed.
+- Phase 3: Added category chips, swipe mark read/unread with Undo snackbar, and attachment chip; included in feature/UI commit.
+- Phase 4: Added unit tests for mock API, repository, and controller; `flutter test`, `flutter analyze`, and `dart format` pass.
+- Phase 5: Updated README, added VERIFICATION checklist, and updated CLAUDE current-state section.
+- Phase 6: Removed dead `.gitkeep`/unused scaffold files and avoided unused dependencies/files; kept platform folders intact.
+- Phase 7: Pending (push/verification).
 
 ---

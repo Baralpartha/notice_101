@@ -20,8 +20,6 @@ analyzer:
     invalid_annotation_target: ignore
     missing_required_param: error
     missing_return: error
-  plugins:
-    - riverpod_lint
 
 linter:
   rules:
@@ -59,29 +57,45 @@ linter:
     prefer_collection_literals: true
     prefer_conditional_assignment: true
     prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
     prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
     prefer_contains: true
+    prefer_final_fields: true
+    prefer_final_in_for_each: true
     prefer_final_locals: true
+    prefer_if_null_operators: true
+    prefer_initializing_formals: true
+    prefer_inlined_adds: true
     prefer_is_empty: true
     prefer_is_not_empty: true
+    prefer_is_not_operator: true
+    prefer_null_aware_operators: true
     prefer_single_quotes: true
+    prefer_spread_collections: true
     prefer_typing_uninitialized_variables: true
-    provide_deprecation_message: true
     recursive_getters: true
+    require_trailing_commas: true
     sized_box_for_whitespace: true
     slash_for_doc_comments: true
-    sort_constructors_first: true
+    sort_child_properties_last: true
     type_init_formals: true
     unawaited_futures: true
+    unnecessary_await_in_return: true
     unnecessary_brace_in_string_interps: true
     unnecessary_const: true
+    unnecessary_constructor_name: true
+    unnecessary_late: true
     unnecessary_new: true
+    unnecessary_null_aware_assignments: true
     unnecessary_null_in_if_null_operators: true
+    unnecessary_nullable_for_final_variable_declarations: true
     unnecessary_overrides: true
     unnecessary_parenthesis: true
-    unnecessary_string_interpolations: true
+    unnecessary_string_escapes: true
     unnecessary_this: true
-    unrelated_type_equality_checks: true
+    use_full_hex_values_for_flutter_colors: true
+    use_key_in_widget_constructors: true
     use_rethrow_when_possible: true
     use_super_parameters: true
     valid_regexps: true

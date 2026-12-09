@@ -23,19 +23,29 @@ class _FakeRemote implements NoticesRemoteDataSource {
   bool failRead = false;
   bool failAll = false;
   @override
-  Future<List<NoticeModel>> fetchNotices({NoticeFilter filter = NoticeFilter.all}) async {
+  Future<List<NoticeModel>> fetchNotices({
+    NoticeFilter filter = NoticeFilter.all,
+  }) async {
     return api.fetchNotices(filter: filter);
   }
 
   @override
   Future<void> markNoticeRead(String id) async {
-    if (failRead) throw DioException(requestOptions: RequestOptions(path: '/notices/$id/read'), type: DioExceptionType.badResponse);
+    if (failRead)
+      throw DioException(
+        requestOptions: RequestOptions(path: '/notices/$id/read'),
+        type: DioExceptionType.badResponse,
+      );
     api.markRead(id);
   }
 
   @override
   Future<int> markAllRead() async {
-    if (failAll) throw DioException(requestOptions: RequestOptions(path: '/notices/read-all'), type: DioExceptionType.badResponse);
+    if (failAll)
+      throw DioException(
+        requestOptions: RequestOptions(path: '/notices/read-all'),
+        type: DioExceptionType.badResponse,
+      );
     return api.markAllRead();
   }
 }
@@ -48,7 +58,11 @@ void main() {
       final api = MockNoticesApi();
       await api.ensureInitialized(seededReadIds: {'n_001'});
       final local = _FakeLocal()..ids = {'n_003'};
-      final repo = NoticesRepositoryImpl(remoteDataSource: _FakeRemote(api), localDataSource: local, api: api);
+      final repo = NoticesRepositoryImpl(
+        remoteDataSource: _FakeRemote(api),
+        localDataSource: local,
+        api: api,
+      );
       final notices = await repo.fetchNotices();
       expect(notices.firstWhere((n) => n.id == 'n_001').isRead, isTrue);
       expect(notices.firstWhere((n) => n.id == 'n_003').isRead, isTrue);
@@ -60,7 +74,11 @@ void main() {
       final api = MockNoticesApi();
       await api.ensureInitialized();
       final local = _FakeLocal();
-      final repo = NoticesRepositoryImpl(remoteDataSource: _FakeRemote(api), localDataSource: local, api: api);
+      final repo = NoticesRepositoryImpl(
+        remoteDataSource: _FakeRemote(api),
+        localDataSource: local,
+        api: api,
+      );
       await repo.markRead('n_001');
       expect(local.ids.contains('n_001'), isTrue);
     });
