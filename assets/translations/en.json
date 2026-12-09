@@ -1,0 +1,38 @@
+{
+  "app": {
+    "title": "Notice 101"
+  },
+  "notices": {
+    "title": "Notices",
+    "placeholder": "Your notice board will appear here soon."
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "body": "New notices will show up here.",
+    "allCaughtUp": "You're all caught up"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "We couldn't load the notices. Please check your connection and try again.",
+    "retry": "Retry"
+  },
+  "snackbar": {
+    "saveFailed": "We couldn't save your change. Please try again.",
+    "retry": "Retry",
+    "markedAllRead": "All notices marked as read."
+  },
+  "actions": {
+    "markAllRead": "Mark all read"
+  },
+  "badge": {
+    "new": "New"
+  },
+  "language": {
+    "english": "English",
+    "bangla": "বাংলা"
+  }
+}
