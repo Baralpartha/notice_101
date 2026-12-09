@@ -97,7 +97,7 @@ never truncate Bangla labels to a single hard-coded height.
 ### Notice card — unread
 
 - Surface card, `md` radius, `md` padding, `sm` gap between cards.
-- **Unread is obvious without color alone.** Combine at least three cues:
+- **Unread is obvious without color alone.** Combine all four cues:
   1. **Bold title** (`cardTitle` weight 700).
   2. **"New" text label** (pill badge, high-contrast, translated).
   3. **Leading dot or icon** before the title/category row.
@@ -159,7 +159,8 @@ never truncate Bangla labels to a single hard-coded height.
 ### Empty state
 
 - Centered icon, `sectionTitle`, one short `body` line, generous `xxl` spacing.
-- Generic empty: "Nothing here yet". Unread filter empty: a friendly
+- Generic empty: title "No notices yet" with subtitle
+  "New notices from your school show up here". Unread filter empty: a friendly
   "You're all caught up" variant. Both fully translated.
 - Optional refresh action; pull-to-refresh still works.
 
@@ -177,7 +178,7 @@ never truncate Bangla labels to a single hard-coded height.
 
 ## 6. Unread without color — the rule
 
-Color is **never** the only signal. Every unread notice must simultaneously show:
+Color is **never** the only signal. Every unread notice must simultaneously show all four cues:
 
 1. bold title,
 2. a translated "New" label,

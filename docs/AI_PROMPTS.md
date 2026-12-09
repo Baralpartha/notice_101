@@ -69,3 +69,76 @@ Report what you created at the end as a short tree.
 - `flutter analyze` clean and `dart format .` applied; three commits created.
 
 ---
+
+## Prompt 2 — 2026-12-09
+
+**Prompt:**
+
+```text
+You are continuing the "Notice 101" Flutter assessment. Foundation (theme, localization, routing, docs, agent harness) is already done and pushed to GitHub (Baralpartha/notice_101). Feature logic is NOT built yet.
+
+FIRST: Read CLAUDE.md, AGENTS.md, docs/design.md, docs/architecture.md, docs/requirements.md, docs/AI_PROMPTS.md and docs/Assessment_Brief.pdf fully. Follow them strictly. Check `git log --oneline` and the code to see what already exists. Do not redo finished work. Append this prompt to docs/AI_PROMPTS.md (numbered, dated, short outcome per phase).
+
+Work in PHASES, in order. After each phase run build_runner (if needed), `flutter analyze` (must be clean), `dart format .`, and `flutter test` (once tests exist). Fix any failure before moving on. Make small meaningful commits with conventional prefixes. Tick docs/requirements.md checkboxes as you go.
+
+PHASE 0: Docs fix
+- docs/design.md section 5: change "at least three cues" to "all four cues". Generic empty state title becomes "No notices yet" with subtitle "New notices from your school show up here". Commit "docs: align design.md with brief".
+
+PHASE 1: Domain and data
+- Domain: freezed Notice entity (id, category, titleEn, titleBn, bodyEn, bodyBn, publishedAt DateTime, isRead, optional link), enums NoticeCategory (exams, classes, general) and NoticeFilter (all, unread), translation-key based failures NetworkFailure and ServerFailure, NoticeRepository interface (fetchNotices(filter), markRead(id), markAllRead()), use cases GetNotices, MarkNoticeRead, MarkAllRead.
+- Data: assets/mock/notices.json with 12 notices in English and Bangla. Keep n_001..n_005 exactly as in the brief; add n_006..n_012 (mixed categories and read flags, realistic text in both languages, a "link" on one or two). Register the asset in pubspec.yaml.
+- Mock API as a custom Dio HttpClientAdapter implementing GET /notices, GET /notices?filter=unread, POST /notices/{id}/read, POST /notices/read-all with the exact response shapes from the brief. The brief's published_at is time-only, so convert it to a full timestamp relative to server_time (spread across today, yesterday, earlier weekdays) to support "2 h ago", "Yesterday", "Mon".
+- ONE delay constant in core/constants (default 5 seconds, easy to switch to 500 ms).
+- Debug-only switch that makes the NEXT load or NEXT save fail once, then resets. Add a clearly commented line that returns an empty list to test the empty state (comments allowed here as an exception).
+- Read flags kept in memory in the mock API and persisted with shared_preferences; seed from storage on startup, write after each successful read call.
+- Freezed + json NoticeModel mapped to the entity. Repository impl in data maps DioException to NetworkFailure/ServerFailure. No raw errors leak to the UI.
+- Composition root: abstract repository provider that throws UnimplementedError, overridden in main.dart via ProviderScope(overrides). Presentation must never import data, not even indirectly.
+- Remove .gitkeep files where code now exists.
+- Commits: "feat: notices domain layer", "feat: mock api and local storage", "feat: notices repository and composition root".
+
+PHASE 2: Presentation, states, localization
+- NoticesController (AsyncNotifier, riverpod_annotation) with list, filter, expandedId.
+- Optimistic mark-as-read on open; on failure roll that item back to unread and show a snackbar "Couldn't mark as read" with RETRY (retry re-runs the save). Mark all read: optimistic, roll back only the items that changed on failure, same snackbar. Per-id in-flight set for double-tap protection. Unread count derived from state and counts down instantly. Pull to refresh.
+- UI per the wireframes and docs/design.md: header with title, "Mark all read", language toggle (EN/বাংলা), debug menu in debug mode only (fail next load / fail next save). All/Unread chips with unread badge (99+ cap, hidden at zero). Notice card: unread = bold title + translated "New" label + leading dot/icon + stronger border; read = faded. Tap expands in place with AnimatedSize and a chevron, no detail screen. Locale-aware time and category labels (Bangla digits and names in Bangla mode).
+- States: Loading = skeleton cards matching the card layout (own simple pulse widget, static under reduced motion, visible for the full mock delay). Empty = "No notices yet". Unread filter empty = "You're all caught up". Error = friendly message + Retry that reloads and shows the skeleton again.
+- Fill en.json and bn.json fully. Colors, spacing, radius only from theme tokens. Light and dark mode polished.
+- Commits: "feat: notices controller", "feat: notice card and list widgets", "feat: loading, empty and error states", "feat: localization strings".
+
+PHASE 3: Bonus
+- Category filter chips (Exams, Classes, General) combined with All/Unread.
+- Swipe to mark read/unread with an Undo snackbar; the card stays in the list.
+- Attachment chip for notices with a link (safe placeholder action, opens nothing real).
+- Commit "feat: category filters, swipe and attachment chip".
+
+PHASE 4: Tests and quality
+- Use the test-writer agent: unit tests for the repository, mock API (read persistence, debug fail-once, read-all), NoticesController (optimistic update, rollback, double-tap guard, mark-all-read rollback); widget tests for loading, empty, error, expand-in-place.
+- Use the ui-reviewer agent against docs/design.md: no hard-coded text/colors/spacing, presentation never imports data, dark mode, Bangla overflow, semantics labels, 44px tap targets, text scale 2.0 with no clipping. Fix every issue.
+- Commits: "test: unit and widget tests", "fix: ui review issues".
+
+PHASE 5: Docs
+- README.md final: overview, screenshot placeholders, how to run (incl. build_runner), architecture summary, key decisions (optimistic update + rollback, Dio mock adapter, shared_preferences, configurable delay constant, dark-mode primary #3FC9E4 as a lightened derivation of #0891B2 for AA contrast), what was cut, what I would do with more time, link to docs/AI_PROMPTS.md. Make sure the "more time" section only lists things that are truly not done.
+- docs/VERIFICATION.md: steps to verify Loading (5s skeleton), Empty (comment out mock response), Error (offline or debug switch, Retry after reconnecting), rollback snackbar; list of screenshots to capture (Notices, Notice opened, Save failed, Loading, Empty, Error, Unread empty, dark mode, Bangla) and a 30-second screen recording script.
+- Update the "Current state" section in CLAUDE.md to reflect the finished project.
+- Commit "docs: readme, verification and claude.md update".
+
+PHASE 6: Cleanup
+- Audit for unused files, empty folders, leftover .gitkeep, unused imports, unused dependencies in pubspec.yaml, unused assets, and unneeded platform folders (web, windows, linux, macos). Remove only what is truly unused. Run build_runner, analyze, format, test. Commit "chore: remove unused files and dependencies".
+
+PHASE 7: Push
+- Run `gh auth status` and confirm the active account is Baralpartha. Then `git push origin main`. Print the repo URL.
+
+FINAL: print the project tree, `git log --oneline`, and a short summary of what is done and anything unfinished.
+```
+
+**Outcome (by phase):**
+
+- Phase 0: Pending.
+- Phase 1: Pending.
+- Phase 2: Pending.
+- Phase 3: Pending.
+- Phase 4: Pending.
+- Phase 5: Pending.
+- Phase 6: Pending.
+- Phase 7: Pending.
+
+---
