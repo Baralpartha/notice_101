@@ -138,6 +138,8 @@ class NoticesController extends _$NoticesController {
 
   Future<AppFailure?> markRead(String id) => _markReadOptimistic(id);
 
+  bool _markAllInFlight = false;
+
   Future<AppFailure?> markAllRead() async {
     final current = _current;
     if (current == null) return null;
@@ -153,6 +155,7 @@ class NoticesController extends _$NoticesController {
     );
     try {
       await ref.read(markAllReadProvider).call();
+      _markAllInFlight = false;
       return null;
     } catch (e) {
       final latest = _current;
@@ -172,6 +175,7 @@ class NoticesController extends _$NoticesController {
           ),
         );
       }
+      _markAllInFlight = false;
       return e is AppFailure ? e : const ServerFailure();
     }
   }
@@ -184,7 +188,6 @@ class NoticesController extends _$NoticesController {
     if (isRead) {
       return _markReadOptimistic(id);
     }
-    // local-only unread toggle for swipe undo (no API in brief for unread)
     state = AsyncData(
       current.copyWith(
         notices: current.notices
@@ -192,6 +195,7 @@ class NoticesController extends _$NoticesController {
             .toList(),
       ),
     );
+    await ref.read(markNoticeUnreadProvider).call(id);
     return null;
   }
 }

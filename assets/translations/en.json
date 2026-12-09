@@ -4,35 +4,68 @@
   },
   "notices": {
     "title": "Notices",
-    "placeholder": "Your notice board will appear here soon."
+    "mark_all_read": "Mark all read",
+    "empty_title": "No notices yet",
+    "empty_body": "New notices from your school show up here.",
+    "all_caught_up_title": "You're all caught up",
+    "all_caught_up_body": "No unread notices right now.",
+    "attachment": "Attachment",
+    "debug": "Debug",
+    "fail_next_load": "Fail next load",
+    "fail_next_save": "Fail next save"
   },
   "filters": {
     "all": "All",
     "unread": "Unread"
   },
+  "categories": {
+    "all": "All categories",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
   "empty": {
-    "title": "Nothing here yet",
-    "body": "New notices will show up here.",
+    "title": "No notices yet",
+    "body": "New notices from your school show up here.",
     "allCaughtUp": "You're all caught up"
   },
   "error": {
     "title": "Something went wrong",
-    "body": "We couldn't load the notices. Please check your connection and try again.",
+    "load_body": "We couldn't load the notices. Check your connection and try again.",
     "retry": "Retry"
   },
   "snackbar": {
-    "saveFailed": "We couldn't save your change. Please try again.",
+    "saveFailed": "Couldn't mark as read",
     "retry": "Retry",
-    "markedAllRead": "All notices marked as read."
+    "marked_read": "Notice marked as read",
+    "marked_unread": "Notice marked as unread",
+    "undo": "Undo"
   },
   "actions": {
-    "markAllRead": "Mark all read"
+    "markAllRead": "Mark all read",
+    "retry": "Retry",
+    "refresh": "Refresh"
   },
   "badge": {
     "new": "New"
   },
   "language": {
-    "english": "English",
-    "bangla": "বাংলা"
+    "english": "EN",
+    "bangla": "বাংলা",
+    "switch_to_english": "Switch to English",
+    "switch_to_bangla": "Switch to Bangla"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{count} min ago",
+    "hours_ago": "{count} h ago",
+    "yesterday": "Yesterday"
+  },
+  "semantics": {
+    "unread_notice": "Unread notice: {title}",
+    "read_notice": "Read notice: {title}",
+    "unread_count": "{count} unread notices",
+    "expand_notice": "Expand notice",
+    "collapse_notice": "Collapse notice"
   }
 }

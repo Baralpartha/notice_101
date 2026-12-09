@@ -70,6 +70,14 @@ class NoticesRepositoryImpl implements NoticesRepository {
     }
   }
 
+  @override
+  Future<void> markUnread(String id) async {
+    _api.markUnread(id);
+    final Set<String> ids = await _localDataSource.readNoticeIds();
+    ids.remove(id);
+    await _localDataSource.saveReadNoticeIds(ids);
+  }
+
   AppFailure _mapDioException(DioException e) {
     if (e.type == DioExceptionType.connectionError ||
         e.type == DioExceptionType.connectionTimeout ||

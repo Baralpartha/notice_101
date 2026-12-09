@@ -103,6 +103,14 @@ class MockNoticesApi {
     _notices[index] = _notices[index].copyWith(isRead: true);
   }
 
+  void markUnread(String id) {
+    final int index = _notices.indexWhere((NoticeModel n) => n.id == id);
+    if (index == -1) {
+      throw StateError('Notice not found: $id');
+    }
+    _notices[index] = _notices[index].copyWith(isRead: false);
+  }
+
   int markAllRead() {
     var count = 0;
     for (var i = 0; i < _notices.length; i++) {
