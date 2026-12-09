@@ -1,10 +1,10 @@
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 
-/// Domain contract for reading and updating notices.
 abstract interface class NoticesRepository {
-  Future<List<Notice>> fetchNotices({bool unreadOnly = false});
+  Future<List<Notice>> fetchNotices({NoticeFilter filter = NoticeFilter.all});
 
-  Future<void> markNoticeRead(String id);
+  Future<void> markRead(String id);
 
   Future<int> markAllRead();
 }

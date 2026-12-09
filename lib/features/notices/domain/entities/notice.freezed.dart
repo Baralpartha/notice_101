@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Notice {
 
- String get id; String get category; String get titleEn; String get titleBn; String get bodyEn; String get bodyBn; String get publishedAt; bool get isRead; String? get link;
+ String get id; NoticeCategory get category; String get titleEn; String get titleBn; String get bodyEn; String get bodyBn; DateTime get publishedAt; bool get isRead; String? get link;
 /// Create a copy of Notice
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +45,7 @@ abstract mixin class $NoticeCopyWith<$Res>  {
   factory $NoticeCopyWith(Notice value, $Res Function(Notice) _then) = _$NoticeCopyWithImpl;
 @useResult
 $Res call({
- String id, String category, String titleEn, String titleBn, String bodyEn, String bodyBn, String publishedAt, bool isRead, String? link
+ String id, NoticeCategory category, String titleEn, String titleBn, String bodyEn, String bodyBn, DateTime publishedAt, bool isRead, String? link
 });
 
 
@@ -66,12 +66,12 @@ class _$NoticeCopyWithImpl<$Res>
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
+as NoticeCategory,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
 as String,titleBn: null == titleBn ? _self.titleBn : titleBn // ignore: cast_nullable_to_non_nullable
 as String,bodyEn: null == bodyEn ? _self.bodyEn : bodyEn // ignore: cast_nullable_to_non_nullable
 as String,bodyBn: null == bodyBn ? _self.bodyBn : bodyBn // ignore: cast_nullable_to_non_nullable
 as String,publishedAt: null == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
-as String,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
+as DateTime,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
 as bool,link: freezed == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String category,  String titleEn,  String titleBn,  String bodyEn,  String bodyBn,  String publishedAt,  bool isRead,  String? link)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  NoticeCategory category,  String titleEn,  String titleBn,  String bodyEn,  String bodyBn,  DateTime publishedAt,  bool isRead,  String? link)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Notice() when $default != null:
 return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead,_that.link);case _:
@@ -179,7 +179,7 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String category,  String titleEn,  String titleBn,  String bodyEn,  String bodyBn,  String publishedAt,  bool isRead,  String? link)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  NoticeCategory category,  String titleEn,  String titleBn,  String bodyEn,  String bodyBn,  DateTime publishedAt,  bool isRead,  String? link)  $default,) {final _that = this;
 switch (_that) {
 case _Notice():
 return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead,_that.link);case _:
@@ -199,7 +199,7 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String category,  String titleEn,  String titleBn,  String bodyEn,  String bodyBn,  String publishedAt,  bool isRead,  String? link)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  NoticeCategory category,  String titleEn,  String titleBn,  String bodyEn,  String bodyBn,  DateTime publishedAt,  bool isRead,  String? link)?  $default,) {final _that = this;
 switch (_that) {
 case _Notice() when $default != null:
 return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead,_that.link);case _:
@@ -218,12 +218,12 @@ class _Notice implements Notice {
   
 
 @override final  String id;
-@override final  String category;
+@override final  NoticeCategory category;
 @override final  String titleEn;
 @override final  String titleBn;
 @override final  String bodyEn;
 @override final  String bodyBn;
-@override final  String publishedAt;
+@override final  DateTime publishedAt;
 @override@JsonKey() final  bool isRead;
 @override final  String? link;
 
@@ -257,7 +257,7 @@ abstract mixin class _$NoticeCopyWith<$Res> implements $NoticeCopyWith<$Res> {
   factory _$NoticeCopyWith(_Notice value, $Res Function(_Notice) _then) = __$NoticeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String category, String titleEn, String titleBn, String bodyEn, String bodyBn, String publishedAt, bool isRead, String? link
+ String id, NoticeCategory category, String titleEn, String titleBn, String bodyEn, String bodyBn, DateTime publishedAt, bool isRead, String? link
 });
 
 
@@ -278,12 +278,12 @@ class __$NoticeCopyWithImpl<$Res>
   return _then(_Notice(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
+as NoticeCategory,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
 as String,titleBn: null == titleBn ? _self.titleBn : titleBn // ignore: cast_nullable_to_non_nullable
 as String,bodyEn: null == bodyEn ? _self.bodyEn : bodyEn // ignore: cast_nullable_to_non_nullable
 as String,bodyBn: null == bodyBn ? _self.bodyBn : bodyBn // ignore: cast_nullable_to_non_nullable
 as String,publishedAt: null == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
-as String,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
+as DateTime,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
 as bool,link: freezed == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

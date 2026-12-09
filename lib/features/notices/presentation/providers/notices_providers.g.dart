@@ -9,67 +9,8 @@ part of 'notices_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(NoticesFilterController)
-final noticesFilterControllerProvider = NoticesFilterControllerProvider._();
-
-final class NoticesFilterControllerProvider
-    extends $NotifierProvider<NoticesFilterController, NoticesFilter> {
-  NoticesFilterControllerProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'noticesFilterControllerProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$noticesFilterControllerHash();
-
-  @$internal
-  @override
-  NoticesFilterController create() => NoticesFilterController();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(NoticesFilter value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<NoticesFilter>(value),
-    );
-  }
-}
-
-String _$noticesFilterControllerHash() =>
-    r'dc2f45f653157dc98404cfb98426702f004f27e8';
-
-abstract class _$NoticesFilterController extends $Notifier<NoticesFilter> {
-  NoticesFilter build();
-  @$mustCallSuper
-  @override
-  void runBuild() {
-    final ref = this.ref as $Ref<NoticesFilter, NoticesFilter>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<NoticesFilter, NoticesFilter>,
-              NoticesFilter,
-              Object?,
-              Object?
-            >;
-    element.handleCreate(ref, build);
-  }
-}
-
-/// Domain-facing repository handle. The composition root overrides this with the
-/// data-layer implementation.
-
 @ProviderFor(noticesRepository)
 final noticesRepositoryProvider = NoticesRepositoryProvider._();
-
-/// Domain-facing repository handle. The composition root overrides this with the
-/// data-layer implementation.
 
 final class NoticesRepositoryProvider
     extends
@@ -79,8 +20,6 @@ final class NoticesRepositoryProvider
           NoticesRepository
         >
     with $Provider<NoticesRepository> {
-  /// Domain-facing repository handle. The composition root overrides this with the
-  /// data-layer implementation.
   NoticesRepositoryProvider._()
     : super(
         from: null,
@@ -116,3 +55,126 @@ final class NoticesRepositoryProvider
 }
 
 String _$noticesRepositoryHash() => r'5ec7dbc7e8baebf5f80fe6649b2670610d417469';
+
+@ProviderFor(getNotices)
+final getNoticesProvider = GetNoticesProvider._();
+
+final class GetNoticesProvider
+    extends $FunctionalProvider<GetNotices, GetNotices, GetNotices>
+    with $Provider<GetNotices> {
+  GetNoticesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getNoticesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getNoticesHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetNotices> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  GetNotices create(Ref ref) {
+    return getNotices(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetNotices value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetNotices>(value),
+    );
+  }
+}
+
+String _$getNoticesHash() => r'f003f5326283458e0f27d2ae2b6f6baa74ee78f6';
+
+@ProviderFor(markNoticeRead)
+final markNoticeReadProvider = MarkNoticeReadProvider._();
+
+final class MarkNoticeReadProvider
+    extends $FunctionalProvider<MarkNoticeRead, MarkNoticeRead, MarkNoticeRead>
+    with $Provider<MarkNoticeRead> {
+  MarkNoticeReadProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'markNoticeReadProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$markNoticeReadHash();
+
+  @$internal
+  @override
+  $ProviderElement<MarkNoticeRead> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  MarkNoticeRead create(Ref ref) {
+    return markNoticeRead(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MarkNoticeRead value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MarkNoticeRead>(value),
+    );
+  }
+}
+
+String _$markNoticeReadHash() => r'c607b3db4fb606c4cd35c65e23353c3298d08b06';
+
+@ProviderFor(markAllRead)
+final markAllReadProvider = MarkAllReadProvider._();
+
+final class MarkAllReadProvider
+    extends $FunctionalProvider<MarkAllRead, MarkAllRead, MarkAllRead>
+    with $Provider<MarkAllRead> {
+  MarkAllReadProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'markAllReadProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$markAllReadHash();
+
+  @$internal
+  @override
+  $ProviderElement<MarkAllRead> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  MarkAllRead create(Ref ref) {
+    return markAllRead(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MarkAllRead value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MarkAllRead>(value),
+    );
+  }
+}
+
+String _$markAllReadHash() => r'acb2b4cf1c5b9e1e4b538d243177bf88644bf6e8';
