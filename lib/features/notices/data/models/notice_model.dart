@@ -1,10 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 
 part 'notice_model.freezed.dart';
 part 'notice_model.g.dart';
 
-/// Wire model for a notice returned by the mock API.
 @freezed
 abstract class NoticeModel with _$NoticeModel {
   const factory NoticeModel({
@@ -24,10 +24,10 @@ abstract class NoticeModel with _$NoticeModel {
 }
 
 extension NoticeModelMapper on NoticeModel {
-  Notice toEntity() {
+  Notice toEntity({required DateTime publishedAt, required bool isRead}) {
     return Notice(
       id: id,
-      category: category,
+      category: NoticeCategory.fromApi(category),
       titleEn: titleEn,
       titleBn: titleBn,
       bodyEn: bodyEn,

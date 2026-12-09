@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Seat plan published",
+      "title_bn": "আসন বিন্যাস প্রকাশিত হয়েছে",
+      "body_en": "The seat plan for the midterm exam is now published. Check your room and seat number before exam day.",
+      "body_bn": "মিডটার্ম পরীক্ষার আসন বিন্যাস প্রকাশিত হয়েছে। পরীক্ষার দিন আগে আপনার রুম ও আসন নম্বর দেখে নিন।",
+      "published_at": "08:15:00",
+      "is_read": false,
+      "link": "https://example.edu/notices/seat-plan"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New study material uploaded",
+      "title_bn": "নতুন পড়ার উপকরণ আপলোড হয়েছে",
+      "body_en": "Chapter 5 notes for Physics have been uploaded. Please review them before Thursday's class.",
+      "body_bn": "পদার্থবিজ্ঞানের পঞ্চম অধ্যায়ের নোট আপলোড করা হয়েছে। বৃহস্পতিবারের ক্লাসের আগে সেগুলো দেখে নিন।",
+      "published_at": "13:20:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "The library will remain open until 8 PM this week to support exam preparation.",
+      "body_bn": "পরীক্ষার প্রস্তুতিতে সহায়তার জন্য এই সপ্তাহে লাইব্রেরি রাত ৮টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "10:05:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Admit card ready",
+      "title_bn": "প্রবেশপত্র প্রস্তুত",
+      "body_en": "Your admit card for Model Test 2 is ready. Collect it from the office or download a copy from the portal.",
+      "body_bn": "মডেল টেস্ট ২-এর আপনার প্রবেশপত্র প্রস্তুত। অফিস থেকে সংগ্রহ করুন অথবা পোর্টাল থেকে একটি কপি ডাউনলোড করুন।",
+      "published_at": "15:45:00",
+      "is_read": false,
+      "link": "https://example.edu/notices/admit-card"
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Extra class this Friday",
+      "title_bn": "এই শুক্রবার অতিরিক্ত ক্লাস",
+      "body_en": "There will be an extra English class this Friday at 3 PM in Room 204.",
+      "body_bn": "এই শুক্রবার বিকাল ৩টায় রুম ২০৪-এ একটি অতিরিক্ত ইংরেজি ক্লাস হবে।",
+      "published_at": "12:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Parent-teacher meeting",
+      "title_bn": "অভিভাবক-শিক্ষক সভা",
+      "body_en": "A parent-teacher meeting will be held next Wednesday at 4 PM in the school hall.",
+      "body_bn": "আগামী বুধবার বিকাল ৪টায় স্কুল হলে একটি অভিভাবক-শিক্ষক সভা অনুষ্ঠিত হবে।",
+      "published_at": "09:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Result published",
+      "title_bn": "ফলাফল প্রকাশিত",
+      "body_en": "Model Test 1 results have been published. Check the notice board or the portal for details.",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল প্রকাশিত হয়েছে। বিস্তারিত জানতে নোটিশ বোর্ড বা পোর্টাল দেখুন।",
+      "published_at": "18:10:00",
+      "is_read": true
+    }
+  ]
+}
